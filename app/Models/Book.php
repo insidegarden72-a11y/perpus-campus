@@ -14,6 +14,7 @@ class Book extends Model
         'author',
         'publisher',
         'year',
+        'cover_image',
         'category_id',
         'type',
         'ebook_link',

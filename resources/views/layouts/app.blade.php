@@ -182,6 +182,161 @@
 
         .badge-available { background: rgba(34, 197, 94, 0.14); color: #a7f3d0; }
         .badge-borrowed { background: rgba(14, 165, 233, 0.14); color: #bae6fd; }
+        .badge-secondary { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; }
+
+        .book-grid {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .book-card {
+            border-radius: 1.35rem;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            background: rgba(255, 255, 255, 0.035);
+            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 26px 60px rgba(2, 6, 23, 0.25);
+        }
+
+        .book-cover {
+            aspect-ratio: 3 / 4;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(59, 130, 246, 0.24));
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .book-cover-placeholder {
+            padding: 1.25rem;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .book-card-body {
+            display: grid;
+            gap: 0.7rem;
+            padding: 1.1rem 1.1rem 1.2rem;
+        }
+
+        .book-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .book-card h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            line-height: 1.35;
+        }
+
+        .book-meta,
+        .book-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .book-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.15rem;
+        }
+
+        .btn-small {
+            padding: 0.7rem 0.95rem;
+            font-size: 0.9rem;
+        }
+
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+        }
+
+        .preview-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(6px);
+        }
+
+        .preview-modal-content {
+            position: relative;
+            width: min(1100px, 100%);
+            height: min(85vh, 900px);
+            border-radius: 1.4rem;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: #020617;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.36);
+            display: grid;
+            grid-template-rows: auto 1fr;
+        }
+
+        .preview-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .preview-modal-header h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .preview-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .preview-close {
+            border: 0;
+            width: 2.15rem;
+            height: 2.15rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .preview-modal-body {
+            height: 100%;
+            background: #0f172a;
+        }
+
+        #bookPreviewFrame {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: white;
+        }
 
         .hero-grid {
             display: grid;
@@ -257,7 +412,214 @@
             gap: 0.75rem;
             margin-top: 1.5rem;
         }
+        .hero-highlights {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            margin-top: 1.5rem;
+        }
 
+        .highlight-card {
+            padding: 1.25rem;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .highlight-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 1rem;
+            display: grid;
+            place-items: center;
+            background: rgba(59, 130, 246, 0.16);
+            font-size: 1.35rem;
+        }
+
+        .highlight-card h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .highlight-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .search-box {
+            display: grid;
+            gap: 1rem;
+            padding: 1.25rem;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .filter-row .form-field {
+            margin-bottom: 0;
+        }
+
+        .search-box .form-field label {
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .search-box .form-field select,
+        .search-box .form-field input {
+            min-width: 0;
+        }
+
+        .pagination-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pagination {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pagination li {
+            margin: 0;
+        }
+
+        .pagination li a,
+        .pagination li span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: #e2e8f0;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .pagination li.active span,
+        .pagination li a:hover {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            border-color: rgba(139, 92, 246, 0.4);
+            color: white;
+        }
+
+        @media (max-width: 720px) {
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ai-note {
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            background: rgba(139, 92, 246, 0.12);
+            color: #e9d5ff;
+            border: 1px solid rgba(139, 92, 246, 0.22);
+        }
+
+        .collection-summary {
+            margin-top: 1.25rem;
+            padding: 1.35rem 1.6rem;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 92, 246, 0.14));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .collection-summary h2 {
+            margin: 0;
+            font-size: 1.45rem;
+        }
+
+        .collection-summary .category-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+
+        .category-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+        }
+
+        .featured-panel {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .featured-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .featured-card {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+            padding: 1.2rem;
+            border-radius: 1.35rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .featured-cover {
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            display: grid;
+            place-items: center;
+        }
+
+        .featured-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .featured-content {
+            display: grid;
+            gap: 0.55rem;
+            align-content: center;
+        }
+
+        .featured-content h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .featured-content p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .featured-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
         .btn {
             display: inline-flex;
             align-items: center;
@@ -318,6 +680,11 @@
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
+        input[type="file"] {
+            padding: 0.85rem 0.95rem;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
         input:focus,
         select:focus {
             border-color: rgba(59, 130, 246, 0.7);
@@ -374,6 +741,10 @@
             <a href="{{ route('materials.index') }}" class="nav-link">Materi</a>
             <a href="{{ route('extracurriculars.index') }}" class="nav-link">Ekskul</a>
             <a href="{{ route('books.index') }}" class="nav-link">Perpustakaan</a>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="nav-link">Logout</button>
+            </form>
         </nav>
     </header>
     <main class="main-content">

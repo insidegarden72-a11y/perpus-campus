@@ -33,6 +33,14 @@
                 <input type="text" name="year" id="year" value="{{ old('year', $book->year) }}">
             </div>
             <div class="form-field">
+                <label for="cover_image">Cover Buku (opsional)</label>
+                <input type="file" name="cover_image" id="cover_image" accept="image/*">
+                @if($book->cover_image && Storage::disk('public')->exists($book->cover_image))
+                    <p class="form-help">Cover saat ini: <a href="{{ asset('storage/' . $book->cover_image) }}" target="_blank">Lihat cover</a></p>
+                @endif
+                <p class="form-help">Unggah gambar cover untuk mempercantik tampilan katalog buku.</p>
+            </div>
+            <div class="form-field">
                 <label for="loan_duration">Masa Peminjaman (hari)</label>
                 <input type="number" name="loan_duration" id="loan_duration" value="{{ old('loan_duration', $book->loan_duration) }}" min="1" required>
             </div>

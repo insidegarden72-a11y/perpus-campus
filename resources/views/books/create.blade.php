@@ -32,6 +32,11 @@
                 <input type="text" name="year" id="year" value="{{ old('year') }}">
             </div>
             <div class="form-field">
+                <label for="cover_image">Cover Buku (opsional)</label>
+                <input type="file" name="cover_image" id="cover_image" accept="image/*">
+                <p class="form-help">Unggah gambar cover agar katalog perpustakaan terlihat lebih menarik.</p>
+            </div>
+            <div class="form-field">
                 <label for="loan_duration">Masa Peminjaman (hari)</label>
                 <input type="number" name="loan_duration" id="loan_duration" value="{{ old('loan_duration', 14) }}" min="1" required>
             </div>

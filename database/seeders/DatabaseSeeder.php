@@ -213,5 +213,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $student1->extracurriculars()->attach($extracurricular->id, ['status' => 'active']);
+
+        $this->call(BookEbookSeeder::class);
     }
 }
